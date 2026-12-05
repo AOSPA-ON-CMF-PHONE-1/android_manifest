@@ -40,6 +40,10 @@ needed; it removes the build output.
 
 ## Important notes
 
+- No additional device repository is required beyond `Tetris.xml`. The old
+  working-tree manifest also listed BCR, but Tetris does not inherit or use it.
+- Private signing keys are intentionally not included. Builds use the standard
+  Android test keys unless you provide your own local signing-key mapping.
 - The build uses the existing prebuilt Tetris kernel; it does not compile a
   replacement kernel.
 - The resulting ROM is a `userdebug` test build signed with test keys.
