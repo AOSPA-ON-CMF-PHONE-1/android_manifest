@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <remote name="github" fetch="https://github.com/" />
+    <project name="AOSPA-ON-CMF-PHONE-1/android_device_nothing_Tetris" path="device/nothing/Tetris" remote="github" revision="lineage-24.0" />
+    <project name="AOSPA-ON-CMF-PHONE-1/android_device_nothing_Tetris-kernel" path="device/nothing/Tetris-kernel" remote="github" revision="lineage-24.0" />
+    <project name="AOSPA-ON-CMF-PHONE-1/proprietary_vendor_nothing_Tetris" path="vendor/nothing/Tetris" remote="github" revision="lineage-24.0" />
+    <project name="AOSPA-ON-CMF-PHONE-1/android_hardware_mediatek" path="hardware/mediatek" remote="github" revision="lineage-24.0" />
+    <project name="AOSPA-ON-CMF-PHONE-1/android_device_mediatek_sepolicy_vndr" path="device/mediatek/sepolicy_vndr" remote="github" revision="lineage-24.0" />
+    <project name="AOSPA-ON-CMF-PHONE-1/hardware_dolby" path="hardware/dolby" remote="github" revision="17" />
+    <project name="AOSPA-ON-CMF-PHONE-1/hardware_lineage_compat" path="hardware/lineage" remote="github" revision="celerity" />
+    <project name="AOSPA-ON-CMF-PHONE-1/android_vendor_aospa" path="vendor/aospa" remote="github" revision="celerity" />
+    <project name="AOSPA-ON-CMF-PHONE-1/external_wpa_supplicant_8" path="external/wpa_supplicant_8" remote="github" revision="celerity" />
+</manifest>
