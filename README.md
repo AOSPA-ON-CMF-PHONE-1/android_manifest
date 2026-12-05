@@ -1,22 +1,48 @@
-# PenguinOS/AOSPA CMF Phone 1 manifest
+# PenguinOS/AOSPA CMF Phone 1 (`Tetris`)
 
-This manifest supplies the CMF Phone 1 (`Tetris`) device, prebuilt kernel,
-vendor files, MediaTek policy, AOSPA product, and Android 17 compatibility
-projects required for the PenguinOS/AOSPA GMS build.
+This organization contains the CMF Phone 1 device tree, prebuilt kernel,
+vendor files, MediaTek policy, AOSPA product, compatibility libraries, and
+the local manifest needed to build PenguinOS/AOSPA.
 
-## Fresh checkout
+## Recommended: one-command setup
+
+Start in a new, empty directory:
 
 ```bash
-repo init -u https://github.com/Project-PenguinOS/manifest.git -b celerity
-mkdir -p .repo/local_manifests
-curl -L https://raw.githubusercontent.com/AOSPA-ON-CMF-PHONE-1/android_manifest/celerity/local_manifests/Tetris.xml \\
-  -o .repo/local_manifests/Tetris.xml
-repo sync -c --force-sync --no-clone-bundle --no-tags -j$(nproc)
-curl -L https://raw.githubusercontent.com/AOSPA-ON-CMF-PHONE-1/android_manifest/celerity/rom-build.sh \\
-  -o rom-build.sh
-chmod +x rom-build.sh
+mkdir aospa-tetris
+cd aospa-tetris
+curl -fsSL https://raw.githubusercontent.com/AOSPA-ON-CMF-PHONE-1/android_manifest/celerity/setup-tetris.sh | bash
+```
+
+The setup script initializes the PenguinOS manifest, installs the Tetris
+manifest, synchronizes all organization repositories, and downloads the build
+helper. Build the GMS ROM with:
+
+```bash
 ./rom-build.sh Tetris --gms -j$(nproc)
 ```
 
-The vendor repository contains proprietary files from the CMF Phone 1 stock
-firmware. Redistribution must comply with the applicable vendor licenses.
+For a vanilla build:
+
+```bash
+./rom-build.sh Tetris --vanilla -j$(nproc)
+```
+
+## Updating an existing checkout
+
+```bash
+repo sync -c --force-sync --no-clone-bundle --no-tags -j$(nproc)
+./rom-build.sh Tetris --gms -j$(nproc)
+```
+
+Use `./rom-build.sh Tetris --gms -c` only when a clean build is specifically
+needed; it removes the build output.
+
+## Important notes
+
+- The build uses the existing prebuilt Tetris kernel; it does not compile a
+  replacement kernel.
+- The resulting ROM is a `userdebug` test build signed with test keys.
+- Physical boot and hardware functionality still require device testing.
+- The vendor repository contains proprietary files from CMF Phone 1 stock
+  firmware. Redistribution must comply with the applicable vendor licenses.
