@@ -15,8 +15,8 @@ curl -fsSL https://raw.githubusercontent.com/AOSPA-ON-CMF-PHONE-1/android_manife
 ```
 
 The setup script initializes the PenguinOS base manifest, installs the Tetris
-manifest, synchronizes all required repositories, and downloads the build
-helper. Build the GMS ROM with:
+manifest, synchronizes all required repositories, and links the build helper
+(`rom-build.sh` comes from `vendor/aospa/build.sh`). Build the GMS ROM with:
 
 ```bash
 ./rom-build.sh Tetris --gms -j$(nproc)
@@ -41,14 +41,18 @@ needed; it removes the build output.
 ## Important notes
 
 - `local_manifests/Tetris.xml` contains the complete Tetris bring-up manifest:
-  device tree, vendor blobs, MediaTek hardware/sepolicy, AOSPA vendor, hardware
-  compatibility, Dolby, Soong, tinycompress, recovery, WPA supplicant, and the
-  inline Linux 6.1 Kleaf kernel platform with MT6878 device modules.
+  device tree, prebuilt kernel and modules, vendor blobs, MediaTek
+  hardware/sepolicy, AOSPA vendor, hardware compatibility, Dolby, Soong,
+  tinycompress, recovery, WPA supplicant, and the Linux 6.1 Kleaf kernel source
+  platform with MT6878 device modules.
+- The ROM build consumes the prebuilt kernel and modules from
+  `AOSPA-ON-CMF-PHONE-1/android_device_nothing_Tetris-kernel` (`calcite`), as
+  configured in `device/nothing/Tetris/BoardConfig.mk` and `device.mk`. The
+  kernel source, kernel modules, and MT6878 device-module repositories are also
+  synced so the kernel can be rebuilt separately.
 - Kernel source/modules, BCR, ViPER4AndroidFX and signing keys that are not
   hosted in this organization are synced from their upstream GitHub
   repositories by the same manifest.
-- The kernel and modules are built inline with Kleaf; the old prebuilt
-  `Tetris-kernel` project is no longer used by the build.
 - The resulting ROM is a `userdebug` test build unless you explicitly sign it
   with your own key mapping. Physical boot and hardware functionality still
   require device testing.

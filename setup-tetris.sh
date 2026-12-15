@@ -20,7 +20,11 @@ curl -fL "$RAW_BASE/local_manifests/Tetris.xml" \
 
 repo sync -c --force-sync --no-clone-bundle --no-tags -j"${JOBS:-$(nproc)}"
 
-curl -fL "$RAW_BASE/rom-build.sh" -o rom-build.sh
+# repo sync creates rom-build.sh as a symlink to vendor/aospa/build.sh.
+# Keep a fallback only if the link is missing for some reason.
+if [ ! -e rom-build.sh ]; then
+    curl -fL "$RAW_BASE/rom-build.sh" -o rom-build.sh
+fi
 chmod +x rom-build.sh
 
 echo
