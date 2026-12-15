@@ -3,7 +3,7 @@ set -euo pipefail
 
 readonly MANIFEST_URL="https://github.com/Project-PenguinOS/manifest.git"
 readonly MANIFEST_BRANCH="celerity"
-readonly RAW_BASE="https://raw.githubusercontent.com/AOSPA-ON-CMF-PHONE-1/android_manifest/celerity"
+readonly RAW_BASE="https://raw.githubusercontent.com/AOSPA-ON-CMF-PHONE-1/android_manifest/calcite"
 
 if ! command -v repo >/dev/null 2>&1; then
     echo "error: repo command is not installed or is not in PATH" >&2

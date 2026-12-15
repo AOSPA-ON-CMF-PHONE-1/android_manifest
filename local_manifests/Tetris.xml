@@ -1,13 +1,107 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
-    <remote name="github" fetch="https://github.com/" />
-    <project name="AOSPA-ON-CMF-PHONE-1/android_device_nothing_Tetris" path="device/nothing/Tetris" remote="github" revision="lineage-24.0" />
-    <project name="AOSPA-ON-CMF-PHONE-1/android_device_nothing_Tetris-kernel" path="device/nothing/Tetris-kernel" remote="github" revision="lineage-24.0" />
-    <project name="AOSPA-ON-CMF-PHONE-1/proprietary_vendor_nothing_Tetris" path="vendor/nothing/Tetris" remote="github" revision="lineage-24.0" />
-    <project name="AOSPA-ON-CMF-PHONE-1/android_hardware_mediatek" path="hardware/mediatek" remote="github" revision="lineage-24.0" />
-    <project name="AOSPA-ON-CMF-PHONE-1/android_device_mediatek_sepolicy_vndr" path="device/mediatek/sepolicy_vndr" remote="github" revision="lineage-24.0" />
-    <project name="AOSPA-ON-CMF-PHONE-1/hardware_dolby" path="hardware/dolby" remote="github" revision="17" />
-    <project name="AOSPA-ON-CMF-PHONE-1/hardware_lineage_compat" path="hardware/lineage" remote="github" revision="celerity" />
-    <project name="AOSPA-ON-CMF-PHONE-1/android_vendor_aospa" path="vendor/aospa" remote="github" revision="celerity" />
-    <project name="AOSPA-ON-CMF-PHONE-1/external_wpa_supplicant_8" path="external/wpa_supplicant_8" remote="github" revision="celerity" />
+
+    <!-- ====================================== -->
+    <!-- AOSPA ON CMF PHONE 1 (TETRIS) MANIFEST -->
+    <!-- Device: CMF Phone 1                    -->
+    <!-- Codename: Tetris                       -->
+    <!-- Platform: MT6878                       -->
+    <!-- ====================================== -->
+
+    <!-- Override upstream projects with the AOSPA-ON-CMF-PHONE-1 forks -->
+    <remove-project name="Project-PenguinOS/build_soong" />
+    <remove-project name="Project-PenguinOS/bootable_recovery" />
+    <remove-project name="Project-PenguinOS/android_vendor_aospa" />
+    <remove-project name="Project-PenguinOS/external_wpa_supplicant_8" />
+    <remove-project name="AOSPA/android_external_tinycompress" />
+    <remove-project name="AOSPA/android_hardware_lineage_compat" />
+
+    <!-- Build system (Soong) -->
+    <project path="build/soong" name="AOSPA-ON-CMF-PHONE-1/build_soong" remote="github" revision="calcite">
+        <linkfile src="root.bp" dest="Android.bp" />
+        <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
+    </project>
+
+    <!-- Recovery -->
+    <project path="bootable/recovery" name="AOSPA-ON-CMF-PHONE-1/bootable_recovery" remote="github" revision="calcite" />
+
+    <!-- External -->
+    <project path="external/tinycompress" name="AOSPA-ON-CMF-PHONE-1/android_external_tinycompress" remote="github" revision="calcite" />
+    <project path="external/wpa_supplicant_8" name="AOSPA-ON-CMF-PHONE-1/external_wpa_supplicant_8" remote="github" revision="calcite" groups="24Q3-fs-release,25Q2-fs-release,25Q4-fs-release,26Q2-fs-release,pdk,trunk-fs-release,qc-common-sys-intf,vsdk_inc_L2,vsdk_inc_L1,vsdk_inc_L3" />
+
+    <!-- Device tree -->
+    <project path="device/nothing/Tetris" name="AOSPA-ON-CMF-PHONE-1/android_device_nothing_Tetris" remote="github" revision="calcite" />
+
+    <!-- INLINE KERNEL: LINUX 6.1 (Kleaf) -->
+    <project path="kernel/platform/kernel-6.1/build/kernel" name="kernel/build" revision="main-kernel-build-2023" remote="aosp" groups="kernel-platform,kernel-platform-61">
+        <linkfile src="kleaf/bazel.sh" dest="kernel/platform/kernel-6.1/tools/bazel" />
+        <linkfile src="kleaf/bazel.WORKSPACE" dest="kernel/platform/kernel-6.1/WORKSPACE" />
+        <linkfile src="build_test.sh" dest="kernel/platform/kernel-6.1/build/build_test.sh" />
+        <linkfile src="config.sh" dest="kernel/platform/kernel-6.1/build/config.sh" />
+    </project>
+
+    <project path="kernel/platform/kernel-6.1/kernel/configs" name="kernel/configs" revision="main" upstream="main" dest-branch="main" remote="aosp" groups="kernel-platform,kernel-platform-61" />
+
+    <project path="kernel/platform/kernel-6.1/common-modules/virtual-device" name="kernel/common-modules/virtual-device" revision="529e4edbd01fb9d7c8ace1d006e0976145dcd728" upstream="android14-6.1" dest-branch="android14-6.1" remote="aosp" groups="kernel-platform,kernel-platform-61" />
+
+    <project path="kernel/platform/kernel-6.1/common-modules/wonder" name="kernel/common-modules/wonder" revision="00da481edf6694757fac6db43b8306b26d24042f" upstream="android14-6.1" dest-branch="android14-6.1" remote="aosp" groups="kernel-platform,kernel-platform-61" />
+
+    <project path="kernel/platform/kernel-6.1/prebuilts/clang/host/linux-x86" name="platform/prebuilts/clang/host/linux-x86" clone-depth="1" revision="main-kernel-build-2023" remote="aosp" groups="kernel-platform,kernel-platform-61" />
+
+    <project path="kernel/platform/kernel-6.1/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8" name="platform/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8" clone-depth="1" revision="main-kernel-build-2023" remote="aosp" groups="kernel-platform,kernel-platform-61" />
+
+    <project path="kernel/platform/kernel-6.1/prebuilts/build-tools" name="platform/prebuilts/build-tools" clone-depth="1" revision="main-kernel-build-2023" remote="aosp" groups="kernel-platform,kernel-platform-61" />
+
+    <project path="kernel/platform/kernel-6.1/prebuilts/clang-tools" name="platform/prebuilts/clang-tools" clone-depth="1" revision="main-kernel-build-2023" remote="aosp" groups="kernel-platform,kernel-platform-61" />
+
+    <project path="kernel/platform/kernel-6.1/prebuilts/kernel-build-tools" name="kernel/prebuilts/build-tools" clone-depth="1" revision="main-kernel-build-2023" remote="aosp" groups="kernel-platform,kernel-platform-61" />
+
+    <project path="kernel/platform/kernel-6.1/tools/mkbootimg" name="platform/system/tools/mkbootimg" revision="main-kernel-build-2023" remote="aosp" groups="kernel-platform,kernel-platform-61" />
+
+    <project path="kernel/platform/kernel-6.1/prebuilts/bazel/linux-x86_64" name="platform/prebuilts/bazel/linux-x86_64" clone-depth="1" revision="main-kernel-build-2023" remote="aosp" groups="kernel-platform,kernel-platform-61" />
+
+    <project path="kernel/platform/kernel-6.1/prebuilts/jdk/jdk11" name="platform/prebuilts/jdk/jdk11" clone-depth="1" revision="main-kernel-build-2023" remote="aosp" groups="kernel-platform,kernel-platform-61" />
+
+    <project path="kernel/platform/kernel-6.1/prebuilts/ndk-r23" name="toolchain/prebuilts/ndk/r23" clone-depth="1" revision="main-kernel-build-2023" remote="aosp" groups="kernel-platform,kernel-platform-61" />
+
+    <project path="kernel/platform/kernel-6.1/external/bazel-skylib" name="platform/external/bazel-skylib" revision="main-kernel-build-2023" remote="aosp" groups="kernel-platform,kernel-platform-61" />
+
+    <project path="kernel/platform/kernel-6.1/build/bazel_common_rules" name="platform/build/bazel_common_rules" revision="main-kernel-build-2023" remote="aosp" groups="kernel-platform,kernel-platform-61" />
+
+    <project path="kernel/platform/kernel-6.1/external/stardoc" name="platform/external/stardoc" revision="main-kernel-build-2023" remote="aosp" groups="kernel-platform,kernel-platform-61" />
+
+    <project path="kernel/platform/kernel-6.1/external/python/absl-py" name="platform/external/python/absl-py" revision="main-kernel-build-2023" remote="aosp" groups="kernel-platform,kernel-platform-61" />
+
+    <project path="kernel/platform/kernel-6.1/common" name="kernel/common" revision="android14-6.1-2026-09" remote="aosp" clone-depth="1" />
+
+    <!-- NOTHING MT6878 KERNEL SOURCE -->
+    <project path="kernel/platform/kernel-6.1/vendor/nothing/mt6878" name="anshumanahirwar/android_kernel_6.1_nothing_mt6878" remote="github" revision="lineage-24.0" />
+
+    <!-- MT6878 DEVICE MODULES -->
+    <project path="kernel/platform/kernel-6.1/vendor/nothing/mt6878-device-modules" name="AOSPA-ON-CMF-PHONE-1/android_kernel_device_modules_6.1_nothing_mt6878" remote="github" revision="calcite" />
+
+    <!-- MT6878 KERNEL MODULES -->
+    <project path="kernel/platform/kernel-6.1/vendor/nothing/mt6878-modules" name="anshumanahirwar/android_kernel_modules_nothing_mt6878" remote="github" revision="lineage-24.0" />
+
+    <!-- Hardware -->
+    <project path="hardware/mediatek" name="AOSPA-ON-CMF-PHONE-1/android_hardware_mediatek" remote="github" revision="calcite" />
+    <project path="hardware/dolby" name="AOSPA-ON-CMF-PHONE-1/hardware_dolby" remote="github" revision="calcite" />
+    <project path="hardware/lineage/compat" name="AOSPA-ON-CMF-PHONE-1/hardware_lineage_compat" remote="github" revision="calcite" />
+
+    <!-- Vendor -->
+    <project path="vendor/aospa" name="AOSPA-ON-CMF-PHONE-1/android_vendor_aospa" remote="github" revision="calcite">
+        <linkfile src="build.sh" dest="rom-build.sh" />
+    </project>
+    <project path="vendor/nothing/Tetris" name="AOSPA-ON-CMF-PHONE-1/proprietary_vendor_nothing_Tetris" remote="github" revision="calcite" />
+    <project path="vendor/bcr" name="anshumanahirwar/vendor_bcr" remote="github" revision="lineage-24.0" />
+
+    <!-- MediaTek sepolicy -->
+    <project path="device/mediatek/sepolicy_vndr" name="AOSPA-ON-CMF-PHONE-1/android_device_mediatek_sepolicy_vndr" remote="github" revision="calcite" />
+
+    <!-- Signing keys -->
+    <project path="vendor/lineage-priv/keys" name="anshumanahirwar/vendor_lineage-priv_keys" remote="github" revision="main" />
+
+    <!-- ViPER4AndroidFX -->
+    <project path="packages/apps/ViPER4AndroidFX" name="anshumanahirwar/packages_apps_ViPER4AndroidFX" remote="github" revision="lineage-24.0" />
+
 </manifest>
